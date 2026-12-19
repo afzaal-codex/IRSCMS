@@ -37,6 +37,9 @@ th, td { padding: 14px 12px; border-bottom: 1px solid #edf0f4; font-size: 13px; 
 button.small { padding: 7px 9px; font-size: 11px; }
 .empty { text-align: center; color: #8792a4; padding: 32px; }
 .message { background: #e9f4ed; color: #286444; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.message.error { background: #fdeaea; color: #8f2c2c; }
+.message.warn { background: #fff6e0; color: #805a12; }
+button:disabled { opacity: .6; cursor: wait; }
 footer { text-align: center; color: #9aa4b3; font-size: 12px; padding: 12px; }
 @media (max-width: 760px) {
   .container { padding: 22px 14px; }

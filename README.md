@@ -55,3 +55,8 @@ git tag v1.0
 git push origin v1.0
 ```
 Replace `IRSC-1` with a real Trello-card reference or agreed project key. Trello does not automatically provide Jira issue keys; agree on a short key convention with your instructor/team and use it consistently in commits.
+
+## v2.0 additions (Sprint 3)
+- CH-11 Stock movement history: every stock change is saved in the `stockmovements` collection. `GET /api/products/:id/movements` returns the history. The Products table has a **History** button.
+
+Tests: `npm test --prefix server`.
