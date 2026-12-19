@@ -19,6 +19,11 @@ app.use("/api/products", productRoutes);
 
 const PORT = process.env.PORT || 5000;
 
+if (!process.env.MONGO_URI) {
+  console.error("MONGO_URI is missing. Add it to server/.env.");
+  process.exit(1);
+}
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
@@ -27,4 +32,5 @@ mongoose
   })
   .catch((error) => {
     console.error("Database connection failed:", error.message);
+    process.exit(1);
   });

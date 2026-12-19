@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import MovementHistory from "./components/MovementHistory.jsx";
 
 const API = "http://localhost:5000/api/products";
 
@@ -17,6 +18,9 @@ export default function App() {
   const [editingId, setEditingId] = useState(null);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("success");
+  const [historyProduct, setHistoryProduct] = useState(null);
+  const [historyRefresh, setHistoryRefresh] = useState(0);
 
   async function loadProducts() {
     const response = await fetch(`${API}?search=${search}`);
@@ -50,11 +54,13 @@ export default function App() {
     });
 
     if (response.ok) {
+      setMessageType("success");
       setMessage(editingId ? "Product updated." : "Product added.");
       setForm(emptyForm);
       setEditingId(null);
       loadProducts();
     } else {
+      setMessageType("error");
       setMessage("Could not save product.");
     }
   }
@@ -73,16 +79,33 @@ export default function App() {
 
   async function deleteProduct(id) {
     await fetch(`${API}/${id}`, { method: "DELETE" });
+    setMessageType("success");
     setMessage("Product deleted.");
+    if (historyProduct && historyProduct._id === id) {
+      setHistoryProduct(null);
+    }
     loadProducts();
   }
 
   async function changeStock(id, change) {
-    await fetch(`${API}/${id}/stock`, {
+    const response = await fetch(`${API}/${id}/stock`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ change })
+      body: JSON.stringify({
+        change,
+        reason: change > 0 ? "Stock received" : "Stock sold"
+      })
     });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      setMessageType("error");
+      setMessage(data.message || "Could not change stock.");
+    } else {
+      setMessage("");
+      if (historyProduct && historyProduct._id === id) {
+        setHistoryRefresh((n) => n + 1);
+      }
+    }
     loadProducts();
   }
 
@@ -101,7 +124,11 @@ export default function App() {
         </div>
       </header>
 
-      {message && <div className="message">{message}</div>}
+      {message && (
+        <div className={messageType === "error" ? "message error" : "message"} aria-live="polite">
+          {message}
+        </div>
+      )}
 
       <section className="panel">
         <h2>{editingId ? "Edit product" : "Add a product"}</h2>
@@ -189,6 +216,7 @@ export default function App() {
                   </td>
                   <td>
                     <div className="actions">
+                      <button className="small secondary" onClick={() => setHistoryProduct(product)}>History</button>
                       <button className="small secondary" onClick={() => editProduct(product)}>Edit</button>
                       <button className="small danger" onClick={() => deleteProduct(product._id)}>Delete</button>
                     </div>
@@ -202,6 +230,15 @@ export default function App() {
           </table>
         </div>
       </section>
+      {historyProduct && (
+        <MovementHistory
+          product={historyProduct}
+          apiBase={API}
+          refreshKey={historyRefresh}
+          onClose={() => setHistoryProduct(null)}
+        />
+      )}
+
       <footer>Inventory Management Module · Version 1.0 baseline</footer>
     </main>
   );
