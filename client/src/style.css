@@ -40,6 +40,10 @@ button.small { padding: 7px 9px; font-size: 11px; }
 .message.error { background: #fdeaea; color: #8f2c2c; }
 .message.warn { background: #fff6e0; color: #805a12; }
 button:disabled { opacity: .6; cursor: wait; }
+td.wrap { white-space: normal; min-width: 220px; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 750; }
+.badge.ai { background: #e6eefc; color: #2a4f94; }
+.badge.rule { background: #edf1f7; color: #42516a; }
 footer { text-align: center; color: #9aa4b3; font-size: 12px; padding: 12px; }
 @media (max-width: 760px) {
   .container { padding: 22px 14px; }

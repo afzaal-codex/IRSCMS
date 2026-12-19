@@ -58,5 +58,14 @@ Replace `IRSC-1` with a real Trello-card reference or agreed project key. Trello
 
 ## v2.0 additions (Sprint 3)
 - CH-11 Stock movement history: every stock change is saved in the `stockmovements` collection. `GET /api/products/:id/movements` returns the history. The Products table has a **History** button.
+- US-12 AI reorder suggestions: `POST /api/ai/reorder-suggestions`. The page has an **AI reorder suggestions** panel. Suggestions change no stock.
 
+Add to `server/.env`:
+```env
+GEMINI_API_KEY=your_key_from_aistudio.google.com
+AI_MODEL=gemini-flash-latest
+```
+Without a key the app still works and shows rule-based suggestions.
+
+Sample sales history for the AI: `npm run seed --prefix server` (run after adding some products).
 Tests: `npm test --prefix server`.
