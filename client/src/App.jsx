@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import AiSuggestions from "./components/AiSuggestions.jsx";
 import MovementHistory from "./components/MovementHistory.jsx";
 
 const API = "http://localhost:5000/api/products";
@@ -238,6 +239,8 @@ export default function App() {
           onClose={() => setHistoryProduct(null)}
         />
       )}
+
+      <AiSuggestions />
 
       <footer>Inventory Management Module · Version 1.0 baseline</footer>
     </main>
